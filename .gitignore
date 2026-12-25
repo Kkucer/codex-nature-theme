@@ -1,0 +1,5 @@
+.DS_Store
+/.work/
+/.impeccable/
+/dist/
+__pycache__/

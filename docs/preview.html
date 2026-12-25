@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN" data-heige-codex-skin="deep-dive-protocol">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花间 · 静态预览</title>
+<link rel="stylesheet" href="../nature.css">
+<style>
+  /* Approximate native layout with fictional content. All theme styling comes from nature.css. */
+  * { box-sizing: border-box }
+  body { margin: 0; font: 15px/1.7 -apple-system, 'PingFang SC', sans-serif }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0 }
+  #root { display: flex; min-height: 100vh }
+  aside { width: 258px; flex: none; padding: 15px 10px; border-right: 1px solid }
+  main { position: relative; isolation: isolate; min-width: 0; flex: 1; display: flex; flex-direction: column }
+  header { padding: 12px 20px; font-weight: 600 }
+  .traffic { margin: 4px 10px 24px; width: 13px; height: 13px; background: #fd6259; border-radius: 50%; box-shadow: 21px 0 #ffc34c, 42px 0 #46bc54 }
+  .brand { margin: 0 10px 16px; font-size: 21px; font-weight: 650 }
+  .sidebar-item { font-size: 14px; display: flex; align-items: center; gap: 9px; padding: 5px 10px }
+  small { display: block; color: var(--umber); margin: 26px 10px 6px }
+  svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vertical-align: middle }
+  article, [data-thread-composer-backdrop] { width: min(720px, calc(100% - 44px)); margin-inline: auto }
+  article { margin-block: 36px 52px }
+  p { margin: 0 0 12px }
+  [data-user-message-bubble] { max-width: 88%; width: fit-content; margin: 0 0 38px auto; padding: 11px 17px }
+  .rich-text-user-turn { margin-top: 6px }
+  .tools, .summary, .file, .actions { display: flex; align-items: center; gap: 12px; font-size: 14px }
+  .tools { margin: 21px 0 }
+  .resource-card-row-padding-x { overflow: hidden; margin-top: 30px }
+  .summary { padding: 11px 15px }
+  .summary button { font-size: 13px; padding: 3px 10px; border: 1px solid }
+  .expand { margin-left: auto }
+  .counts { color: var(--app-color-decoration-added); font-variant-numeric: tabular-nums }
+  .counts span { color: var(--app-color-decoration-deleted) }
+  .border-t { border-top: 1px solid }
+  .file { padding: 7px 15px }
+  .hint { color: var(--umber) }
+  [data-thread-composer-backdrop] { position: relative; z-index: 1; margin-top: auto; margin-bottom: 20px }
+  .ComposerLayoutRoot { padding: 15px 18px 12px }
+  .actions { margin-top: 25px }
+  .bg-composer-primary { width: 30px; height: 30px; border-radius: 50% }
+  .chip { display: grid; place-items: center; width: 38px; height: 38px }
+  @media (max-width: 920px) { aside { display: none } }
+</style>
+<div id="root">
+  <aside class="app-shell-left-panel">
+    <div class="traffic"></div>
+    <div class="brand @container/navigation-header"><button>Codex <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button></div>
+    <div class="sidebar-item"><svg viewBox="0 0 24 24"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M19 3l2 2-10 10-3 1 1-3Z"/></svg>新聊天</div>
+    <div class="sidebar-item"><svg viewBox="0 0 24 24"><path d="M8 6 2 12l6 6m8-12 6 6-6 6m-2-15-4 18"/></svg>代码审查</div>
+    <div class="sidebar-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>更多</div>
+    <small>项目</small>
+    <div class="sidebar-item"><svg viewBox="0 0 24 24"><path d="M2 5h8l2 2h10v13H2ZM2 10h20"/></svg>自然观察手册</div>
+    <small>最近</small>
+    <div class="sidebar-item" data-app-action-sidebar-thread-row data-app-action-sidebar-thread-selected="true">整理春日花期记录</div>
+    <div class="sidebar-item" data-app-action-sidebar-thread-row>给照片补上拍摄日期</div>
+    <div class="sidebar-item" data-app-action-sidebar-thread-row>山间步道地图</div>
+    <div class="sidebar-item" data-app-action-sidebar-thread-row>设计手册的目录页</div>
+    <div class="sidebar-item" data-app-action-sidebar-thread-row>阳台上的香草</div>
+  </aside>
+  <main data-app-shell-main-surface="default">
+    <header>整理春日花期记录 <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></header>
+    <article>
+      <div data-user-message-bubble>
+        <div data-thread-reading-passage>这份花期手册，你希望按月份还是按地点整理？</div>
+        <div class="rich-text-user-turn">按月份吧。把三月在溪边拍到的那几株也加进去。</div>
+      </div>
+      <div data-response-annotation-target><p>我先核对照片日期，再把溪边的记录穿插到三月的手记里。</p></div>
+      <div class="tools group/activity-header"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg><span class="summary-label">已读取 3 个文件 │ 已编辑 2 个文件</span></div>
+      <div data-response-annotation-target data-final-response="true"><div data-markdown-text-style="assistant-message">
+        <p>手册已经按月份排好了。三月新增了三条记录：<strong>二月兰、紫花地丁和白花三叶草</strong>。</p>
+        <p>每张照片下方都标了日期和地点。从目录点进三月，就能按拍摄顺序看到溪边的花。</p>
+      </div></div>
+      <div class="resource-card-row-padding-x">
+        <div class="summary group/turn-diff-header"><span class="chip bg-surface-secondary/92"><svg viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="3"/><path d="M9 9h6m-3-3v6m-3 4h6"/></svg></span>
+          <div>已编辑 2 个文件<div class="counts">+24 <span>−6</span></div></div><button class="button-toolbar border-default expand">查看变更</button>
+        </div>
+        <div class="border-t">
+          <div class="file group/turn-diff-file-row"><button class="text-start">花期手册.md</button><span class="counts expand">+16 <span>−4</span></span></div>
+          <div class="file group/turn-diff-file-row"><button class="text-start">三月手记.md</button><span class="counts expand">+8 <span>−2</span></span></div>
+        </div>
+      </div>
+    </article>
+    <div data-thread-composer-backdrop><div data-composer-layout class="ComposerLayoutRoot">
+      <div class="hint">和 Codex 一起工作</div>
+      <div class="actions"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg>默认权限<span class="expand">Codex</span><button aria-label="发送" class="bg-composer-primary"><svg viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></button></div>
+    </div></div>
+  </main>
+</div>
+</html>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1290" height="930" viewBox="0 0 430 310" fill="none" stroke="#79553a" stroke-linecap="round">
+  <defs>
+    <linearGradient id="husk" x2=".74" y2=".33"><stop stop-color="#806040"/><stop offset=".48" stop-color="#dcc295"/><stop offset="1" stop-color="#a1845e"/></linearGradient>
+    <g id="grain" stroke-width=".6">
+      <path d="M0 0Q-2 13 9 21Q10 12 0 0" fill="url(#husk)"/>
+      <path d="M1 2Q8 13 3 25Q-2 21-2 15Q-2 8 1 2" fill="#98683e"/>
+      <path d="M1 4Q2 20 5 24L5 31M2 5Q6 15 13 26M-2 15Q-5 21-4 26"/>
+      <path d="M-1 5Q-8 18-8 23Q1 17-1 5" fill="url(#husk)"/>
+      <path stroke="#e1bf88" d="M1 7L3 20"/>
+    </g>
+    <g id="spray" stroke-width="1">
+      <path d="M0 0Q-40 21-73 73M-32 24Q-58 29-80 51M-49 43Q-56 54-56 68M-14 9Q-24 21-24 36"/>
+      <use xlink:href="#grain" transform="translate(-73 72) rotate(31) scale(.91)"/>
+      <use xlink:href="#grain" transform="translate(-80 51) rotate(48) scale(.81)"/>
+      <use xlink:href="#grain" transform="translate(-56 68) rotate(12) scale(-.93 .93)"/>
+      <use xlink:href="#grain" transform="translate(-24 35) rotate(20) scale(-.72 .72)"/>
+    </g>
+    <g id="tip" stroke-width=".6">
+      <path d="M0 0Q-32-19-79-17M-28-11L-59-29M-46-16L-67-10"/>
+      <use xlink:href="#grain" transform="translate(-79 -17) rotate(93) scale(.67)"/>
+      <use xlink:href="#grain" transform="translate(-58 -28) rotate(124) scale(.73)"/>
+      <use xlink:href="#grain" transform="translate(-66 -10) rotate(66) scale(.62)"/>
+    </g>
+  </defs>
+  <g opacity=".74">
+    <path d="M450 102Q348 131 268 80Q218 50 165 46" stroke-width="1.3"/>
+    <use xlink:href="#tip" transform="translate(166 46) rotate(4)"/>
+    <use xlink:href="#tip" transform="translate(244 68) rotate(23) scale(.8)"/>
+    <use xlink:href="#tip" transform="translate(298 96) rotate(-28) scale(.71)"/>
+    <use xlink:href="#tip" transform="translate(351 109) rotate(25) scale(.9)"/>
+  </g>
+  <path d="M452 83Q356 109 251 123Q135 141 81 190" stroke-width="2.1"/>
+  <path d="M446 86Q339 118 269 121Q181 132 123 166" stroke-width=".8" stroke="#bf9e68"/>
+  <path d="M462 65C367 127 317 159 285 216M448 67Q397 127 381 181M400 101Q354 134 355 162M178 139Q151 142 126 136M114 167Q85 177 56 177" stroke-width="1.1"/>
+  <use xlink:href="#spray" transform="translate(397 102) rotate(-10) scale(.98)"/>
+  <use xlink:href="#spray" transform="translate(291 207) rotate(-14) scale(.8)"/>
+  <use xlink:href="#spray" transform="translate(383 177) rotate(-12) scale(.9)"/>
+  <use xlink:href="#spray" transform="translate(297 116) rotate(7) scale(.83)"/>
+  <use xlink:href="#spray" transform="translate(229 128) rotate(-19) scale(.68)"/>
+  <use xlink:href="#spray" transform="translate(153 150) rotate(15) scale(.62)"/>
+  <use xlink:href="#spray" transform="translate(81 190) rotate(-1) scale(.66)"/>
+  <use xlink:href="#tip" transform="translate(126 136) rotate(-26) scale(.93)"/>
+  <use xlink:href="#grain" transform="translate(56 177) rotate(63) scale(.82)"/>
+  <path d="M409 96C345 122 270 137 226 174Q278 115 409 96M438 83Q383 114 331 104Q388 123 438 83" fill="url(#husk)" stroke-width=".5"/>
+</svg>
