@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 export async function loadSheet() {
   const source = await readFile(new URL('../nature.css',import.meta.url),'utf8');
   const images = new Map();
-  for (const name of ['orchid.webp','oats.webp','meadow.webp','paper.png']) {
+  for (const name of ['branch.webp','paper.png']) {
     const file = `assets/${name}`;
     const image = await readFile(new URL(`../${file}`, import.meta.url));
     const mime = name.split('.').pop();

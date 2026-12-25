@@ -4,7 +4,7 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageFilter
 
 root = Path(__file__).resolve().parent.parent
 assets = root / 'assets'
@@ -16,10 +16,11 @@ def noise(w, h, spacing):
     return np.asarray(Image.fromarray(grid).resize((w, h), Image.Resampling.BICUBIC))
 
 
-def wash(name, density):
+def wash(source, density):
     with TemporaryDirectory() as temp:
         path = Path(temp) / 'layer.png'
-        run(['sips', '-s', 'format', 'png', root / 'art' / f'{name}.svg', '--out', path], check=True)
+        path.with_suffix('.svg').write_text(source)
+        run(['sips', '-s', 'format', 'png', path.with_suffix('.svg'), '--out', path], check=True)
         im = Image.open(path).convert('RGBA')
     w, h = im.size
     y, x = np.indices((h, w))
@@ -43,12 +44,12 @@ def save(image, name, w):
     image.save(assets / f'{name}.webp', quality=87, method=6, alpha_quality=86)
 
 
-flower = wash('orchid', .73)
-oats = wash('oats', .87)
-save(flower, 'orchid', 660)
-save(oats, 'oats', 760)
-save(ImageOps.mirror(oats.transpose(Image.Transpose.ROTATE_270)), 'meadow', 534)
+study = (root / 'art/orchid.svg').read_text()
+details = study.split('<defs>')[1].split('</defs>')[0]
+source = (root / 'art/branch.svg').read_text().replace('<!-- orchid details -->', details)
+save(wash(source, .76), 'branch', 1560)
 
+rng = np.random.default_rng(17)
 paper = noise(240,240,1) * 3.5 + noise(240,240,3) * 1.6
 Image.fromarray(np.clip(128 + paper, 0, 255).astype('uint8')).save(assets / 'paper.png', optimize=True)
 
@@ -58,7 +59,7 @@ draw = ImageDraw.Draw(canvas)
 draw.rounded_rectangle((90,90,934,934), radius=190, fill='#fcf3e4', outline='#ddc8ae', width=5)
 with TemporaryDirectory() as temp:
     source = Path(temp) / 'icon.svg'
-    source.write_text((root / 'art/orchid.svg').read_text().split('</defs>')[0] +
+    source.write_text(study.split('</defs>')[0] +
                       '</defs><use xlink:href="#bloom" transform="translate(180 265) rotate(-23)"/></svg>')
     run(['sips', '-s', 'format', 'png', source, '--out', source.with_suffix('.png')], check=True)
     bloom = Image.open(source.with_suffix('.png')).convert('RGBA')

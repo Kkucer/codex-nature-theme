@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2000" height="1750" viewBox="0 0 800 700">
+  <defs><!-- orchid details --></defs>
+  <g fill="none" stroke-linecap="round">
+    <path d="M794 724C696 650 633 524 537 463S385 400 311 320Q257 257 233 235" stroke="#6e6844" stroke-width="5"/>
+    <path d="M792 724C696 654 633 526 537 465S385 402 310 321" stroke="#cbb785" stroke-width="2"/>
+    <path d="M345 352C302 314 284 300 218 284Q143 263 131 211" stroke="#877a52" stroke-width="2.6"/>
+  </g>
+  <g fill="url(#leaf)">
+    <path d="M778 722C665 633 623 567 476 552C344 538 258 549 136 474C264 535 384 498 492 523Q646 556 778 722"/>
+    <path d="M806 724C677 628 681 499 583 370Q525 294 466 268C636 317 693 491 722 560Q748 637 806 724"/>
+    <path d="M723 684C627 602 476 563 319 642Q489 532 723 684" opacity=".75"/>
+    <path d="M461 425Q423 390 424 353Q439 400 461 425M236 289Q179 262 146 279Q190 277 236 289"/>
+  </g>
+  <path fill="none" stroke="#dac59c" stroke-width="2" d="M727 666Q614 544 454 534T185 498M747 627C684 521 651 368 514 292M673 649Q510 564 361 619"/>
+  <path d="M132 215Q104 210 93 181C82 148 109 146 123 161Q139 183 132 215Z" fill="url(#sepals)" stroke="#a06956"/>
+  <path d="M131 212Q129 182 103 155M129 210Q114 188 97 172" fill="none" stroke="#a66c61"/>
+  <use xlink:href="#bloom" transform="translate(261 217) rotate(-24) scale(1.14 1.09)"/>
+</svg>

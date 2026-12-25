@@ -13,9 +13,7 @@
   --rose: #914d46;
   --blush: #f2dfd6;
   --grain: url("assets/paper.png");
-  --orchid: url("assets/orchid.webp");
-  --oats: url("assets/oats.webp");
-  --meadow: url("assets/meadow.webp");
+  --orchid: url("assets/branch.webp");
   --app-color-background-shell: var(--paper) !important;
   --app-color-background-surface: var(--paper) !important;
   --app-color-background-surface-under: var(--linen) !important;
@@ -81,12 +79,11 @@
   ::selection { color: #293820; background: #cad8bf; }
   #root { color: var(--ink); background: var(--paper) !important; }
 
-  /* Each botanical scales against the actual pane, including split-view windows. */
+  /* A single wash under the transcript, sized to the pane rather than the gutters. */
   [data-app-shell-main-surface="default"] {
     border-radius: 0 !important;
     border-inline-start-color: transparent !important;
     clip-path: inset(0) !important;
-    --art-width: clamp(0px, calc(50% - 364px), 324px);
     background:
       var(--grain) 0 0 / 175px repeat,
       linear-gradient(118deg, #a0815b14, transparent 20% 69%, #a477430c 83%, transparent 90%),
@@ -99,11 +96,8 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: .25;
-    background:
-      var(--orchid) right 0 bottom 0 / var(--art-width) auto no-repeat,
-      var(--oats) right 0 top 7% / var(--art-width) auto no-repeat,
-      var(--meadow) left -12px bottom 0 / clamp(0px, calc(50% - 392px), 218px) auto no-repeat;
+    opacity: .12;
+    background: var(--orchid) right bottom / min(66%, 94vh, 1080px) auto no-repeat;
   }
   /* The native frame is drawn on a separate decorative layer behind the pane. */
   [data-app-shell-surface-backing],
@@ -113,9 +107,6 @@
     outline: none !important;
     box-shadow: none !important;
     filter: none !important;
-  }
-  @media (max-height: 645px) {
-    [data-app-shell-main-surface="default"] { --art-width: clamp(0px, calc(50% - 364px), 34vh); }
   }
 
   .app-shell-left-panel {
